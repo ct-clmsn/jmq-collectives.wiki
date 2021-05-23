@@ -26,7 +26,7 @@ on traditional scientific computing styled problems (stencils, meshes, etc) and 
 
 ## Most Apparent Use Cases
 
-* Scientific Computing
+* Scientific Computing (Stencils, Fluid Flows, Meshes, etc)
 * Data Frame processing
 * Ensemble Machine Learning training and inference
 * Distributed Memory Linear Algebra (SUMMA, Cannon, k-SVD, etc)

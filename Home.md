@@ -35,7 +35,7 @@ direct machine-to-machine communications.
 
 ## Design and Suggestions
 
-The C++ and Rust versions of this library (and MPI/OpenSHMEM) all rely on pointers and lengths to manage the amount of information
+The C++ and Rust versions of this library (and MPI/OpenSHMEM) all rely on pointers/references and lengths to manage the amount of information
 is bundled into JeroMQ Messages. Java only has a concept of Iterators and Streams and the use of those two interfaces in this library
 attempts to map over the pointer and length concept.
 

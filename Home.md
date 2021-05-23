@@ -32,3 +32,16 @@ direct machine-to-machine communications.
 * Ensemble Machine Learning training and inference
 * Distributed Memory Linear Algebra (SUMMA, Cannon, k-SVD, etc)
 * Distributed Sorting
+
+## Design and Suggestions
+
+The C++ and Rust versions of this library (and MPI/OpenSHMEM) all rely on pointers and lengths to manage the amount of information
+is bundled into JeroMQ Messages. Java only has a concept of Iterators and Streams and the use of those two interfaces in this library
+attempts to map over the pointer and length concept.
+
+If there is an occasion where an element or set of elements are too large to communicate by broadcast, consider using a [pipelined-tree
+broadcast](https://en.wikipedia.org/wiki/Broadcast_(parallel_pattern)#Pipelined_Binary_Tree_Broadcast). Serialize the data into a stream,
+read chunks off the stream and pass them into broadcast. This may not be the most efficient mechanism for handling this problem, but, it
+does solve the problem and also makes sure data chunks are communicated with an ordering. As for gather and scatter, because streams are
+returned, a user could send non-symmetric chunks or blocks. Since gather/scatter accept variable length data, there are opportunities for
+users to partition and organize elements prior to communications.

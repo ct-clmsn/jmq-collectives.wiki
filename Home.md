@@ -43,9 +43,9 @@ full attention of the machine/JVM.
 
 The C++ and Rust versions of this library (and MPI/OpenSHMEM) all rely on pointers/references and lengths to manage the amount of information
 that is bundled into JeroMQ Messages. Java has a concept of references but, having to write library code to handle container types or chunking
-and blocking data to be passed through the collective communication routine seems like a task better situated for the user. Situations also
-arise where users could pass in large data structures that have to be serialized and could cause performance or communication issues. As a proxy
-for raw pointers, Java's support for Iterators and Streams can be used to play the role of a reasonable proxy for raw pointers and offsets.
+and blocking data to be passed through the collective communication routine seems like a task better situated for the user.
+
+Situations will eventually arise where users could pass large user defined data structures that have to be serialized and could cause performance or communication issues. Java's support for Iterators and Streams can be used to play the role of a reasonable proxy for the traditional place raw pointers and offsets have existed.
 
 If there is an occasion where an element or set of elements are too large to communicate by broadcast, consider using a [pipelined-tree
 broadcast](https://en.wikipedia.org/wiki/Broadcast_(parallel_pattern)#Pipelined_Binary_Tree_Broadcast). Serialize the data into a stream,

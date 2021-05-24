@@ -54,3 +54,25 @@ solve the problem.
 As for gather and scatter, because streams are returned, a user could send non-symmetric chunks or blocks. Since gather/scatter accept
 variable length data, there are opportunities for users to partition and organize elements prior to execution of the gather/scatter 
 collective communication.
+
+## Collectives Interface
+
+```
+public interface Collectives {
+
+    public <Data extends java.io.Serializable> Data broadcast(Data data)
+        throws IOException, ClassNotFoundException;
+
+    public <Data extends java.io.Serializable> Data reduce(final Data init, java.util.function.BinaryOperator<Data> fn, java.util.stream.Stream<Data> data)
+        throws IOException, ClassNotFoundException;
+
+    public void barrier()
+        throws IOException, ClassNotFoundException;
+
+    public <Data extends java.io.Serializable> java.util.stream.Stream<Data> scatter(java.util.Iterator<Data> data, final long data_size)
+        throws IOException, ClassNotFoundException;
+
+    public <Data extends java.io.Serializable> java.util.stream.Stream<Data> gather(java.util.Iterator<Data> data, final long data_size)
+        throws IOException, ClassNotFoundException;
+}
+```

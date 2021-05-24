@@ -9,21 +9,26 @@ library.
 
 ## Usage Scenario
 
-The programming model for this library looks something like the following scenario. You have a lot of data to process that has
-been loaded into a linear (Java Array, Iterator, or Stream) data structure. Typically you'd like to exhaust the threads available
-on your machine but, you've hit the peak of what your processor can support - note, this is a machine dedicated to your JVM program.
-At this point, you'll need to "scale out" to another machine connected by network hardware. This is where SPMD comes into play. You
-send a copy of the program to another machine and run both programs 'simultaneously' and the programs use SPMD collective communication
-algorithms to send data to each other in an efficient manner.
+The use case for this library looks something like the following. You have a lot of data to process that has been loaded into a
+linear (Java Array, Iterator, or Stream) data structure. The processing task is embarrassingly parallel or the processing task
+requires a lot of shared state. Typically you'd like to exhaust the threads available on your machine but, you've hit the peak
+of what your processor can support. Note, the machine in question 100% dedicated to your JVM program. At this point, you'll need
+to "scale out" to another machine connected by network hardware (for jeromq, this is ethernet hardware). This is where SPMD comes
+into play. You send a copy of the program to another machine and run both programs 'simultaneously' and the programs use SPMD
+collective communication algorithms to send data to each other in an efficient manner.
 
 ## Where Hadoop and Friends Fit Into the Picture
 
-Hadoop does a fair job of building around the SPMD model. In Hadoop the HDFS distributed file system is the 'memory' (RAM serves
-as application/processor memory and block storage cache) and sophisticated caching techniques (what Spark calls 'in-memory'
-processing) are utilized to minimize network communications from the distributed file system. Hadoop places a premium on being
-resilient and scaling. This library implements SPMD with an emphasis on traditional scientific computing styled problems
-(stencils, meshes, etc) and utilizing data structures loaded into processor memory (RAM/application memory - not disk!) and
-direct machine-to-machine communications.
+Hadoop does a fair job of building around the SPMD model. In Hadoop, the HDFS distributed file system act as 'memory' for the
+application (in the context of Hadoop or Spark, RAM serves as application/processor memory and block storage cache) and
+sophisticated caching techniques (what Spark calls 'in-memory' processing) are utilized to minimize network communications
+from the distributed file system. Hadoop places a premium on being resilient and scaling.
+
+This library implements SPMD with an emphasis on traditional scientific computing styled problems (stencils, meshes, etc) and
+utilizing data structures loaded into processor memory (RAM/application memory - not disk!) and direct machine-to-machine
+communications. Users can implement their own checkpoint-restart systems (something Spark automates using Directed Acyclic Graphs)
+to handle errors. This library does not perform leader election or consistency checking. The problem being solved requires the
+full attention of the machine/JVM.
 
 ## Most Apparent Use Cases
 

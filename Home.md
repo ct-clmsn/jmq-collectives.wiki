@@ -19,10 +19,11 @@ collective communication algorithms to send data to each other in an efficient m
 
 ## Where Hadoop and Friends Fit Into the Picture
 
-Hadoop does a fair job of building around the SPMD model. In Hadoop, the HDFS distributed file system act as 'memory' for the
-application (in the context of Hadoop or Spark, RAM serves as application/processor memory and block storage cache) and
-sophisticated caching techniques (what Spark calls 'in-memory' processing) are utilized to minimize network communications
-from the distributed file system. Hadoop places a premium on being resilient and scaling.
+Hadoop does a fair job of building around the SPMD model. Hadoop stacks distribute copies of the code via Yarn, and Hadoop
+itself parcels out data to the code responsible for processing the input data files from HDFS. In Hadoop, the HDFS distributed
+file system act as 'memory' for the application (in the context of Hadoop or Spark, RAM serves as application/processor memory
+and block storage cache) and sophisticated caching techniques (what Spark calls 'in-memory' processing) are utilized to minimize
+network communications from the distributed file system. Hadoop places a premium on being resilient and scaling.
 
 This library implements SPMD with an emphasis on traditional scientific computing styled problems (stencils, meshes, etc) and
 utilizing data structures loaded into processor memory (RAM/application memory - not disk!) and direct machine-to-machine

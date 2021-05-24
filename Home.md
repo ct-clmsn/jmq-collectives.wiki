@@ -50,4 +50,6 @@ broadcast](https://en.wikipedia.org/wiki/Broadcast_(parallel_pattern)#Pipelined_
 read chunks off the stream and pass them into multiple rounds of broadcast. This may not be the most efficient mechanism for handling this
 problem, but, it does solve the problem and also makes sure data chunks are communicated with a sequential ordering.
 
-As for gather and scatter, because streams are returned, a user could send non-symmetric chunks or blocks. Since gather/scatter accept variable length data, there are opportunities for users to partition and organize elements prior to communications.
+As for gather and scatter, because streams are returned, a user could send non-symmetric chunks or blocks. Since gather/scatter accept
+variable length data, there are opportunities for users to partition and organize elements prior to execution of the gather/scatter 
+collective communication.

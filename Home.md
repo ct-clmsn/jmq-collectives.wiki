@@ -47,8 +47,9 @@ Situations will eventually arise where users could, or be tempted to, pass large
 
 If there is an occasion where an element or set of elements are too large to communicate by broadcast, consider using a [pipelined-tree
 broadcast](https://en.wikipedia.org/wiki/Broadcast_(parallel_pattern)#Pipelined_Binary_Tree_Broadcast). Serialize the data into a stream,
-read chunks off the stream and pass them into multiple rounds of broadcast. This may not be the most efficient mechanism for handling this
-problem, but, it does solve the problem and also makes sure data chunks are communicated with a sequential ordering.
+read chunks off the stream and pass them into multiple rounds of broadcast. On the receiving end of the communication, users will have to write
+received bytes into a buffer in order to deserialize the data. This may not be the most efficient mechanism for handling this problem, but, it does
+solve the problem.
 
 As for gather and scatter, because streams are returned, a user could send non-symmetric chunks or blocks. Since gather/scatter accept
 variable length data, there are opportunities for users to partition and organize elements prior to execution of the gather/scatter 

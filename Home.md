@@ -19,14 +19,11 @@ collective communication algorithms to send data to each other in an efficient m
 
 ## Where Hadoop and Friends Fit Into the Picture
 
-Hadoop does a fair job of building around the SPMD model. Hadoop stacks distribute copies of the code via Yarn, and Hadoop
-itself parcels out data to the code responsible for processing the input data files from HDFS. In Hadoop, the HDFS distributed
-file system acts as 'memory' for the application (in the context of Hadoop or Spark, RAM serves as application/processor memory
-and block storage cache) and sophisticated caching techniques (what Spark calls 'in-memory' processing) are utilized to minimize
-network communications from the distributed file system. Hadoop places a premium on being resilient and scaling.
+Hadoop does a fair job of building around the SPMD model. Hadoop stacks distribute copies of the code via Yarn across HDFS (Hadoop
+File System) storage nodes. In Hadoop, the HDFS distributed file system acts as 'memory' for the application (in the context of Hadoop or Spark, RAM serves as application/processor memory and block storage cache). Sophisticated caching techniques (what Spark calls 'in-memory' processing) are utilized to minimize network communications from the distributed file system. Hadoop places a premium on being resilient and scaling. User provide Hadoop a directory of files that their application code will process. Hadoop splits the list files  based on the number of processing nodes a user requested. A user's code must conform to the Map-Reduce model provided by Hadoop. Hadoop begins processing the user's application code.
 
 This library implements SPMD with an emphasis on traditional scientific computing styled problems (stencils, meshes, etc) and
-utilizing data structures loaded into processor memory (RAM/application memory - not disk!) and direct machine-to-machine
+utilizing data structures loaded into processor memory (RAM/application memory - not distributed disk!) and direct machine-to-machine
 communications. Users can implement their own checkpoint-restart systems (something Spark automates using Directed Acyclic Graphs)
 to handle errors. This library does not perform leader election or consistency checking. The problem being solved requires the
 full attention of the machine/JVM.

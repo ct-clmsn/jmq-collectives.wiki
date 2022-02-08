@@ -36,6 +36,11 @@ full attention of the machine/JVM.
 * Distributed Memory Linear Algebra (SUMMA, Cannon, k-SVD, etc)
 * Distributed Sorting
 
+## Avoid doing at all costs
+
+* Do not call a collective operation from within application threads!
+* Collectives should be called from the main program/process.
+
 ## Design Considerations and Suggestions
 
 The C++ and Rust versions of this ZeroMQ library all rely on pointers/references and lengths to manage the amount of information that is bundled into JeroMQ Messages. Java has a concept of references but, having to write library code to handle container types or chunking and blocking data to be passed through the collective communication routine seems like a task better situated for the user.
